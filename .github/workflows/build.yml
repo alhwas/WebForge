@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  # Keeps the plugin market, sample bundles and PHP runtime in this repository.
+  # Keeps the sample bundles, plugin market and PHP runtime in this repository.
   # The PHP runtime is official PHP 8.4.16 compiled with the open-source pmmp/PHP-Binaries
   # script by the upstream php-android-runtime workflow (released under the Unlicense).
   library:
@@ -19,15 +19,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sync plugin market and sample bundles
+      # Sample bundles always follow the zip. The plugin market (modules/) is copied from
+      # the zip only when the zip's registry.json "updatedAt" is newer than the repository's,
+      # so plugins edited directly in the repository are never overwritten by an older zip.
+      - name: Sync sample bundles and plugin market
         run: |
-          unzip -q WebForge-source.zip 'WebForge/modules/*' 'WebForge/sample-bundles/*'
-          rm -rf modules sample-bundles
-          cp -r WebForge/modules WebForge/sample-bundles .
+          unzip -q WebForge-source.zip 'WebForge/sample-bundles/*' 'WebForge/modules/*'
+          rm -rf sample-bundles
+          cp -r WebForge/sample-bundles .
+          zip_ts=$(python3 -c "import json;print(json.load(open('WebForge/modules/registry.json')).get('updatedAt',''))")
+          repo_ts=$(python3 -c "import json;print(json.load(open('modules/registry.json')).get('updatedAt',''))" 2>/dev/null || echo "")
+          if [ "$zip_ts" \> "$repo_ts" ]; then
+            echo "Plugin market: zip ($zip_ts) is newer than repository ($repo_ts), updating."
+            rm -rf modules
+            cp -r WebForge/modules .
+          else
+            echo "Plugin market: repository ($repo_ts) is up to date, keeping it."
+          fi
           rm -rf WebForge
           git config user.name "alhwas"
           git config user.email "alhwas@users.noreply.github.com"
-          git add modules sample-bundles
+          git add sample-bundles modules
           if git diff --cached --quiet; then
             echo "Library files already up to date."
           else
