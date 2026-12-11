@@ -9,6 +9,58 @@ permissions:
   contents: read
 
 jobs:
+  # Keeps the plugin market, sample bundles and PHP runtime in this repository.
+  # The PHP runtime is official PHP 8.4.16 compiled with the open-source pmmp/PHP-Binaries
+  # script by the upstream php-android-runtime workflow (released under the Unlicense).
+  library:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync plugin market and sample bundles
+        run: |
+          unzip -q WebForge-source.zip 'WebForge/modules/*' 'WebForge/sample-bundles/*'
+          rm -rf modules sample-bundles
+          cp -r WebForge/modules WebForge/sample-bundles .
+          rm -rf WebForge
+          git config user.name "alhwas"
+          git config user.email "alhwas@users.noreply.github.com"
+          git add modules sample-bundles
+          if git diff --cached --quiet; then
+            echo "Library files already up to date."
+          else
+            git commit -m "Sync library files"
+            git push
+          fi
+
+      - name: Publish PHP runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: php-8.4.16-android-arm64-wta1
+          FILE: PHP-8.4-Android-arm64-WebToApp.tar.gz
+          SHA: 6c9edef600c51f29bad1d5739197142976e6be900b29bfd89f00ddb2046f5c2b
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "PHP runtime already published."
+            exit 0
+          fi
+          curl -fL --retry 3 -o "$FILE" "https://github.com/shiaho777/web-to-app-runtimes/releases/download/$TAG/$FILE"
+          echo "$SHA  $FILE" | sha256sum -c -
+          cat > notes.md <<'NOTES'
+          مكتبة PHP 8.4.16 لأندرويد arm64، لتشغيل WordPress وتطبيقات PHP داخل WebForge.
+
+          - PHP: https://www.php.net — PHP License v3.01
+          - سكربت البناء: https://github.com/pmmp/PHP-Binaries
+          - المكتبات المضمّنة (zlib وOpenSSL وcurl وlibxml2 وغيرها) تحت تراخيصها مفتوحة المصدر
+          - وصفة البناء من مشروع web-to-app (The Unlicense)
+          NOTES
+          gh release create "$TAG" "$FILE" \
+            --title "PHP 8.4 runtime (Android arm64)" \
+            --notes-file notes.md \
+            --latest=false
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
