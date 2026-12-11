@@ -1,0 +1,18 @@
+{
+  "id": "alhwas-dark-mode",
+  "name": "الوضع الليلي",
+  "version": "1.0.0",
+  "description": "يحوّل أي موقع إلى ألوان داكنة مريحة للعين. اضغط على الإضافة لتشغيله أو إيقافه، ويتذكر اختيارك.",
+  "author": "الحواس",
+  "homepage": "https://alhwas.giize.com/",
+  "icon": "dark_mode",
+  "matches": [
+    "*"
+  ],
+  "excludeMatches": [],
+  "runAt": "document_start",
+  "permissions": [
+    "STORAGE"
+  ],
+  "toolbar": true
+}

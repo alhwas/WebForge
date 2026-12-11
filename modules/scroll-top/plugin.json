@@ -1,0 +1,16 @@
+{
+  "id": "alhwas-scroll-top",
+  "name": "زر الرجوع للأعلى",
+  "version": "1.0.0",
+  "description": "يضيف زراً عائماً يظهر عند النزول في الصفحة ويرجعك للأعلى بلمسة.",
+  "author": "الحواس",
+  "homepage": "https://alhwas.giize.com/",
+  "icon": "vertical_align_top",
+  "matches": [
+    "*"
+  ],
+  "excludeMatches": [],
+  "runAt": "document_end",
+  "permissions": [],
+  "toolbar": true
+}

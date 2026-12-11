@@ -1,0 +1,16 @@
+{
+  "id": "alhwas-offline-screen",
+  "name": "شاشة عدم الاتصال",
+  "version": "1.0.0",
+  "description": "عند انقطاع الإنترنت تظهر رسالة عربية واضحة مع زر إعادة المحاولة، وتختفي تلقائياً عند عودة الاتصال.",
+  "author": "الحواس",
+  "homepage": "https://alhwas.giize.com/",
+  "icon": "wifi_off",
+  "matches": [
+    "*"
+  ],
+  "excludeMatches": [],
+  "runAt": "document_end",
+  "permissions": [],
+  "toolbar": true
+}

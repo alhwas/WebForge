@@ -1,0 +1,17 @@
+{
+  "id": "alhwas-blogger-clean",
+  "name": "تنظيف Blogger",
+  "version": "1.0.0",
+  "description": "يخفي شريط Blogger العلوي وروابط \"مدعوم من Blogger\" وأزرار المشاركة، لتظهر مدونتك كتطبيق نظيف.",
+  "author": "الحواس",
+  "homepage": "https://alhwas.giize.com/",
+  "icon": "cleaning_services",
+  "matches": [
+    "*://*.blogspot.com/*",
+    "*://*.blogger.com/*"
+  ],
+  "excludeMatches": [],
+  "runAt": "document_start",
+  "permissions": [],
+  "toolbar": true
+}

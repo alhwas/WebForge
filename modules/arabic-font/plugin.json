@@ -1,0 +1,16 @@
+{
+  "id": "alhwas-arabic-font",
+  "name": "خط عربي",
+  "version": "1.0.0",
+  "description": "يطبّق خط Cairo على نصوص أي موقع ليظهر المحتوى العربي واضحاً ومتناسقاً.",
+  "author": "الحواس",
+  "homepage": "https://alhwas.giize.com/",
+  "icon": "font_download",
+  "matches": [
+    "*"
+  ],
+  "excludeMatches": [],
+  "runAt": "document_end",
+  "permissions": [],
+  "toolbar": true
+}

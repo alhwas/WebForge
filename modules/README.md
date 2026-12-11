@@ -1,6 +1,6 @@
 # Plugin Market
 
-This directory **is** the WebToApp Plugin Market. Every plugin the
+This directory **is** the WebForge Plugin Market. Every plugin the
 in-app market shows is fetched directly from this folder over
 `raw.githubusercontent.com`, with `cdn.jsdelivr.net/gh/` as a CDN fallback.
 There is no other backend. A merged PR is published the moment it lands on
@@ -197,7 +197,7 @@ python3 .github/scripts/ci/validate_modules.py
 
 ## 中文
 
-这个目录**就是** WebToApp 插件市场。App 内市场展示的每个插件都直接从这个
+这个目录**就是** WebForge 插件市场。App 内市场展示的每个插件都直接从这个
 文件夹通过 `raw.githubusercontent.com` 拉取，`cdn.jsdelivr.net/gh/` 做 CDN
 兜底，没有别的后端。PR 合入 `main` 即发布。
 

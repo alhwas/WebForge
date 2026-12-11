@@ -1,5 +1,133 @@
 {
   "schema": 1,
-  "updatedAt": "2026-09-22T03:56:32Z",
-  "modules": []
+  "updatedAt": "2026-12-11T18:50:00Z",
+  "modules": [
+    {
+      "id": "alhwas-arabic-font",
+      "path": "arabic-font",
+      "name": "خط عربي",
+      "description": "يطبّق خط Cairo على نصوص أي موقع ليظهر المحتوى العربي واضحاً ومتناسقاً.",
+      "icon": "font_download",
+      "category": "STYLE_MODIFIER",
+      "tags": [
+        "عربي",
+        "خط",
+        "RTL"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "الحواس",
+        "url": "https://alhwas.giize.com/"
+      },
+      "runAt": "DOCUMENT_END",
+      "permissions": [],
+      "urlMatches": [],
+      "hasCss": false,
+      "homepage": "https://alhwas.giize.com/"
+    },
+    {
+      "id": "alhwas-blogger-clean",
+      "path": "blogger-clean",
+      "name": "تنظيف Blogger",
+      "description": "يخفي شريط Blogger العلوي وروابط \"مدعوم من Blogger\" وأزرار المشاركة، لتظهر مدونتك كتطبيق نظيف.",
+      "icon": "cleaning_services",
+      "category": "CONTENT_FILTER",
+      "tags": [
+        "Blogger",
+        "بلوجر",
+        "تنظيف"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "الحواس",
+        "url": "https://alhwas.giize.com/"
+      },
+      "runAt": "DOCUMENT_START",
+      "permissions": [],
+      "urlMatches": [
+        {
+          "pattern": "*://*.blogspot.com/*",
+          "isRegex": false,
+          "exclude": false
+        },
+        {
+          "pattern": "*://*.blogger.com/*",
+          "isRegex": false,
+          "exclude": false
+        }
+      ],
+      "hasCss": false,
+      "homepage": "https://alhwas.giize.com/"
+    },
+    {
+      "id": "alhwas-dark-mode",
+      "path": "dark-mode",
+      "name": "الوضع الليلي",
+      "description": "يحوّل أي موقع إلى ألوان داكنة مريحة للعين. اضغط على الإضافة لتشغيله أو إيقافه، ويتذكر اختيارك.",
+      "icon": "dark_mode",
+      "category": "THEME",
+      "tags": [
+        "ليلي",
+        "داكن",
+        "Dark"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "الحواس",
+        "url": "https://alhwas.giize.com/"
+      },
+      "runAt": "DOCUMENT_START",
+      "permissions": [
+        "STORAGE"
+      ],
+      "urlMatches": [],
+      "hasCss": false,
+      "homepage": "https://alhwas.giize.com/"
+    },
+    {
+      "id": "alhwas-scroll-top",
+      "path": "scroll-top",
+      "name": "زر الرجوع للأعلى",
+      "description": "يضيف زراً عائماً يظهر عند النزول في الصفحة ويرجعك للأعلى بلمسة.",
+      "icon": "vertical_align_top",
+      "category": "NAVIGATION",
+      "tags": [
+        "تمرير",
+        "أعلى"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "الحواس",
+        "url": "https://alhwas.giize.com/"
+      },
+      "runAt": "DOCUMENT_END",
+      "permissions": [],
+      "urlMatches": [],
+      "hasCss": false,
+      "homepage": "https://alhwas.giize.com/"
+    },
+    {
+      "id": "alhwas-offline-screen",
+      "path": "offline-screen",
+      "name": "شاشة عدم الاتصال",
+      "description": "عند انقطاع الإنترنت تظهر رسالة عربية واضحة مع زر إعادة المحاولة، وتختفي تلقائياً عند عودة الاتصال.",
+      "icon": "wifi_off",
+      "category": "FUNCTION_ENHANCE",
+      "tags": [
+        "اتصال",
+        "إنترنت",
+        "Offline"
+      ],
+      "version": "1.0.0",
+      "author": {
+        "name": "الحواس",
+        "url": "https://alhwas.giize.com/"
+      },
+      "runAt": "DOCUMENT_END",
+      "permissions": [],
+      "urlMatches": [],
+      "hasCss": false,
+      "homepage": "https://alhwas.giize.com/"
+    }
+  ]
 }

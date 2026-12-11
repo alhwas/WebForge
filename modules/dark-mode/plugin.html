@@ -1,0 +1,25 @@
+<script type="hcj/page">
+  var ID = 'alhwas-dark-mode-style';
+  var CSS =
+    'html { filter: invert(1) hue-rotate(180deg) !important; background: #111 !important; }' +
+    'img, video, picture, canvas, iframe, svg image, [style*="background-image"] {' +
+    '  filter: invert(1) hue-rotate(180deg) !important; }';
+  function apply(on) {
+    var el = document.getElementById(ID);
+    if (on && !el) {
+      el = document.createElement('style');
+      el.id = ID;
+      el.textContent = CSS;
+      (document.head || document.documentElement).appendChild(el);
+    } else if (!on && el) {
+      el.remove();
+    }
+  }
+  apply(hcj.config.get('on', true));
+  hcj.on('action', function () {
+    var on = !hcj.config.get('on', true);
+    hcj.config.set('on', on);
+    apply(on);
+    hcj.toast(on ? 'الوضع الليلي: مفعّل' : 'الوضع الليلي: متوقف');
+  });
+</script>

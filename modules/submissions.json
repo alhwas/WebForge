@@ -1,5 +1,56 @@
 {
   "schema": 1,
-  "generatedAt": "2026-09-22T03:56:32Z",
-  "submissions": {}
+  "generatedAt": "2026-12-11T18:50:00Z",
+  "submissions": {
+    "alhwas-arabic-font": {
+      "direct": true,
+      "submittedAt": "2026-12-11T18:50:00Z",
+      "submitter": {
+        "login": "alhwas",
+        "name": "الحواس",
+        "avatarUrl": "",
+        "profileUrl": "https://github.com/alhwas"
+      }
+    },
+    "alhwas-blogger-clean": {
+      "direct": true,
+      "submittedAt": "2026-12-11T18:50:00Z",
+      "submitter": {
+        "login": "alhwas",
+        "name": "الحواس",
+        "avatarUrl": "",
+        "profileUrl": "https://github.com/alhwas"
+      }
+    },
+    "alhwas-dark-mode": {
+      "direct": true,
+      "submittedAt": "2026-12-11T18:50:00Z",
+      "submitter": {
+        "login": "alhwas",
+        "name": "الحواس",
+        "avatarUrl": "",
+        "profileUrl": "https://github.com/alhwas"
+      }
+    },
+    "alhwas-scroll-top": {
+      "direct": true,
+      "submittedAt": "2026-12-11T18:50:00Z",
+      "submitter": {
+        "login": "alhwas",
+        "name": "الحواس",
+        "avatarUrl": "",
+        "profileUrl": "https://github.com/alhwas"
+      }
+    },
+    "alhwas-offline-screen": {
+      "direct": true,
+      "submittedAt": "2026-12-11T18:50:00Z",
+      "submitter": {
+        "login": "alhwas",
+        "name": "الحواس",
+        "avatarUrl": "",
+        "profileUrl": "https://github.com/alhwas"
+      }
+    }
+  }
 }
