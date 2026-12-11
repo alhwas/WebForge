@@ -1,1 +1,79 @@
+name: WebForge APK Build
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: WebForge
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack WebForge source
+        working-directory: .
+        run: |
+          unzip -q WebForge-source.zip
+          chmod +x WebForge/gradlew
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: ""
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK parts
+        run: |
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" "ndk;28.2.13676358"
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > webforge-release.jks
+            {
+              echo "signing.storeFile=webforge-release.jks"
+              echo "signing.storePassword=$KEYSTORE_PASSWORD"
+              echo "signing.keyAlias=$KEY_ALIAS"
+              echo "signing.keyPassword=$KEY_PASSWORD"
+            } >> local.properties
+            echo "SIGN_FLAG=" >> "$GITHUB_ENV"
+          else
+            echo "SIGN_FLAG=-PallowDebugSignedRelease=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        run: |
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dkotlin.compiler.execution.strategy=in-process \
+            $SIGN_FLAG :app:assembleStandardRelease
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          for f in app/build/outputs/apk/standard/release/*.apk; do
+            cp "$f" "out/$(basename "$f" | sed 's/^app-standard-release/WebForge/')"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WebForge-${{ github.run_number }}
+          path: WebForge/out/*.apk
+          if-no-files-found: error
