@@ -50,23 +50,25 @@ jobs:
       - name: Publish PHP runtime
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: php-8.4.16-android-arm64-wta1
-          FILE: PHP-8.4-Android-arm64-WebToApp.tar.gz
-          SHA: 6c9edef600c51f29bad1d5739197142976e6be900b29bfd89f00ddb2046f5c2b
+          TAG: php-8.4.16-android-arm64-wta2
+          FILE: PHP-8.4-Android-arm64-WebForge.tar.gz
+          UPSTREAM_FILE: PHP-8.4-Android-arm64-WebToApp.tar.gz
+          SHA: e40a0210b9443d60c8755a769b5a85e693d6b01a7e528a79dcd979253675fb3a
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "PHP runtime already published."
             exit 0
           fi
-          curl -fL --retry 3 -o "$FILE" "https://github.com/shiaho777/web-to-app-runtimes/releases/download/$TAG/$FILE"
-          echo "$SHA  $FILE" | sha256sum -c -
+          curl -fL --retry 3 -o "$UPSTREAM_FILE" "https://github.com/shiaho777/web-to-app-runtimes/releases/download/$TAG/$UPSTREAM_FILE"
+          echo "$SHA  $UPSTREAM_FILE" | sha256sum -c -
+          mv "$UPSTREAM_FILE" "$FILE"
           cat > notes.md <<'NOTES'
           مكتبة PHP 8.4.16 لأندرويد arm64، لتشغيل WordPress وتطبيقات PHP داخل WebForge.
 
           - PHP: https://www.php.net — PHP License v3.01
           - سكربت البناء: https://github.com/pmmp/PHP-Binaries
           - المكتبات المضمّنة (zlib وOpenSSL وcurl وlibxml2 وغيرها) تحت تراخيصها مفتوحة المصدر
-          - وصفة البناء من مشروع web-to-app (The Unlicense)
+          - وصفة البناء من المصدر المفتوح (The Unlicense)
           NOTES
           gh release create "$TAG" "$FILE" \
             --title "PHP 8.4 runtime (Android arm64)" \
